@@ -2,8 +2,8 @@ import type { Metadata } from 'next'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'KaExchange – Send Money Home in Seconds',
-  description: 'Fast, secure money transfers from UK, US, Canada & Europe to Nigeria. Send to any Nigerian bank account in under 2 minutes.',
+  title: 'KaExchange: UK to Nigeria money transfers, launching soon',
+  description: 'KaExchange is building simple money transfers from the UK to any Nigerian bank account. Join the waitlist.',
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
