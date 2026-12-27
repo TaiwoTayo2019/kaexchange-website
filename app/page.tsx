@@ -12,8 +12,9 @@ export default function Home() {
   const [message,     setMessage]     = useState('')
   const [waitEmail,   setWaitEmail]   = useState('')
 
-  const FEE = 5
-  const rate = rates.GBP
+  // Planned prices: 1% of the market rate, plus 99p under £50. Same rules as the app.
+  const rate = Math.floor(rates.GBP * 0.99)
+  const fee = (parseFloat(sendAmt)||0) < 50 ? '£0.99' : 'Free'
   const recv = Math.round((parseFloat(sendAmt)||0) * rate)
 
   useEffect(()=>{
@@ -52,7 +53,7 @@ export default function Home() {
     {q:'Is KaExchange licensed?',a:'Not yet. We will not take a single payment until the service is properly authorised. When it is, this page will name the licensed companies involved so you can check them yourself.'},
     {q:'Which route comes first?',a:'From the UK to Nigerian bank accounts. Other countries come later, one at a time.'},
     {q:'Will my family need the app?',a:'No. The plan is for naira to go straight into their own Nigerian bank account.'},
-    {q:'What will it cost?',a:'We are planning a flat fee, shown before you confirm along with the rate and the exact amount that will arrive. Final prices will be confirmed at launch.'},
+    {q:'What will it cost?',a:'Our plan is to keep 1% of the market exchange rate, with no fee on transfers of £50 or more and 99p below that. You will see all of it before you confirm. Final prices will be confirmed at launch.'},
     {q:'What will I need to sign up?',a:'You will need to be 18 or over, live in the UK, and have a valid passport, driving licence or national ID card.'},
   ]
 
@@ -94,7 +95,7 @@ export default function Home() {
           <div className="hero-calc-col"><div className="calc-wrap">
             <div className="calc-head">
               <span className="calc-title">See how it will work</span>
-              <span className="live-badge"><span className="live-dot"/>{isLive?'Market rate today':'Example rate'}</span>
+              <span className="live-badge"><span className="live-dot"/>{isLive?'Today, after our 1%':'Example rate'}</span>
             </div>
             <div className="calc-label">You Send</div>
             <div className="calc-input-row">
@@ -119,7 +120,7 @@ export default function Home() {
               <div className="res-value">₦{recv.toLocaleString()}</div>
             </div>
             <div className="calc-fee-row">
-              <span>Planned fee: <strong>£{FEE.toFixed(2)}</strong></span>
+              <span>Planned fee: <strong>{fee}</strong></span>
               <span>Example only. Not an offer.</span>
             </div>
             <button className="calc-cta" onClick={()=>scrollTo('download')}>Tell Me When It Opens →</button>
@@ -131,7 +132,7 @@ export default function Home() {
       <div className="calc-section"><div className="calc-wrap">
         <div className="calc-head">
           <span className="calc-title">See how it will work</span>
-          <span className="live-badge"><span className="live-dot"/>{isLive?'Market rate today':'Example rate'}</span>
+          <span className="live-badge"><span className="live-dot"/>{isLive?'Today, after our 1%':'Example rate'}</span>
         </div>
         <div className="calc-label">You Send</div>
         <div className="calc-input-row">
@@ -156,7 +157,7 @@ export default function Home() {
           <div className="res-value">₦{recv.toLocaleString()}</div>
         </div>
         <div className="calc-fee-row">
-          <span>Planned fee: <strong>£{FEE.toFixed(2)}</strong></span>
+          <span>Planned fee: <strong>{fee}</strong></span>
           <span>Example only. Not an offer.</span>
         </div>
         <button className="calc-cta" onClick={()=>scrollTo('download')}>Tell Me When It Opens →</button>
