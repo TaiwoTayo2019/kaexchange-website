@@ -197,7 +197,7 @@ export default function Home() {
             {[
               ['1',false,'Create Your Account','Sign up with your UK mobile number and verify your identity with your ID and a selfie.'],
               ['2',false,'Add Your Family','Choose their bank and enter their account number. We show you the name on the account.'],
-              ['3',false,'Check and Pay','Review the fee, the rate and what will arrive. Then pay from your UK bank or card.'],
+              ['3',false,'Add Money and Send','Add pounds by card or bank transfer. Check the fee, the rate and what will arrive, then send.'],
               ['✓',true,'Delivered','The money goes to their bank account and you get a receipt.'],
             ].map(([num,done,title,desc])=>(
               <div key={title as string} className="step">
