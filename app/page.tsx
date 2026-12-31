@@ -353,7 +353,7 @@ export default function Home() {
           </div>
           <div className="footer-cols">
             <div className="footer-col"><h5>Explore</h5>{navLinks.map(l=><a key={l.id} href={`#${l.id}`}>{l.label}</a>)}</div>
-            <div className="footer-col"><h5>Contact</h5><a href="mailto:hello@kaexchange.co.uk">✉ hello@kaexchange.co.uk</a></div>
+            <div className="footer-col"><h5>Contact</h5><a href="mailto:hello@kaexchange.co.uk">hello@kaexchange.co.uk</a></div>
           </div>
           <div className="footer-bottom-row">
             <div className="footer-bottom">
