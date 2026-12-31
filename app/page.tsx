@@ -35,7 +35,7 @@ export default function Home() {
 
   // There is no form service yet, so forms open the visitor's own email app. Nothing pretends to be saved.
   function email(subject:string, body:string){
-    window.location.href=`mailto:hello@kaexchange.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+    window.location.href=`mailto:hello@kaexchange.co.uk?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
   }
 
   const navLinks=[
@@ -315,7 +315,7 @@ export default function Home() {
             {[
               {i:'💬',t:'Send a Message',d:'Tell us what you need and we will reply by email.',a:()=>setContactOpen(true),l:'Write to us →'},
               {i:'📖',t:'Common Questions',d:'What KaExchange will do, what it will cost and when it opens.',a:()=>scrollTo('faq'),l:'Read the answers →'},
-              {i:'📧',t:'Email',d:'Prefer email? Write to hello@kaexchange.com.',a:()=>email('KaExchange question',''),l:'hello@kaexchange.com →'},
+              {i:'📧',t:'Email',d:'Prefer email? Write to hello@kaexchange.co.uk.',a:()=>email('KaExchange question',''),l:'hello@kaexchange.co.uk →'},
             ].map(c=>(
               <div key={c.t} className="support-card">
                 <div className="sup-icon">{c.i}</div>
@@ -353,11 +353,12 @@ export default function Home() {
           </div>
           <div className="footer-cols">
             <div className="footer-col"><h5>Explore</h5>{navLinks.map(l=><a key={l.id} href={`#${l.id}`}>{l.label}</a>)}</div>
-            <div className="footer-col"><h5>Contact</h5><p>✉ hello@kaexchange.com</p></div>
+            <div className="footer-col"><h5>Contact</h5><a href="mailto:hello@kaexchange.co.uk">✉ hello@kaexchange.co.uk</a></div>
           </div>
           <div className="footer-bottom-row">
             <div className="footer-bottom">
-              <p>© 2026 KaExchange. All rights reserved.</p>
+              <p style={{color:'rgba(255,255,255,0.65)',lineHeight:1.7,marginBottom:8}}>KaExchange is a trading name of KAEXCHANGE LIMITED, a company registered in England and Wales. Company number 16729087. Registered office: 19 Dunmore, Guildford, GU2 8LA.</p>
+              <p>© KAEXCHANGE LIMITED. All rights reserved.</p>
             </div>
           </div>
         </div>
